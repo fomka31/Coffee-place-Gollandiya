@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Кофейня «Голландия» — спокойный кофе с собой, сезонные напитки, зерно недели, абонементы и минималистичный предзаказ на вынос."
+    />
+    <meta name="theme-color" content="#F6F2EC" />
+    <title>Голландия — кофейня с собой</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('gollandiya_theme_v2');
+          var mode = raw ? JSON.parse(raw) : 'auto';
+          var hour = new Date().getHours();
+          var resolved =
+            mode === 'day' || mode === 'evening'
+              ? mode
+              : hour >= 19 || hour < 7
+                ? 'evening'
+                : 'day';
+          document.documentElement.dataset.theme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'evening' ? '#221C18' : '#F6F2EC');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'day';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

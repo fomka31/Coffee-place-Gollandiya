@@ -1,0 +1,76 @@
+:root,
+:root[data-theme='day'] {
+  /* Day palette — warm muted linen, espresso ink, single terracotta accent */
+  --bg: #F6F2EC;
+  --bg-deep: #EFE9E0;
+  --surface: #FDFBF8;
+  --surface-alt: #F1ECE4;
+  --ink: #2B241F;
+  --muted: #665A50;
+  --accent: #915538;
+  --accent-hover: #7A452C;
+  --accent-soft: #EFE2DA;
+  --accent-ink: #FDFBF8;
+  --border: #E1D8CD;
+  --border-strong: #CBBFAC;
+  --sage: #4B614D;
+  --sage-soft: #E6ECE5;
+  --danger: #9B3A32;
+  --danger-soft: #F6E6E4;
+  --overlay: rgba(43, 36, 31, 0.36);
+  --header-bg: rgba(246, 242, 236, 0.88);
+  --glass-bg: rgba(253, 251, 248, 0.92);
+  --img-filter: saturate(0.84) contrast(0.96) sepia(0.08) brightness(1.01);
+  --img-scrim: linear-gradient(180deg, rgba(168, 128, 92, 0.04) 0%, rgba(43, 36, 31, 0.08) 100%);
+  --shadow-soft: 0 10px 30px rgba(43, 36, 31, 0.05);
+  --shadow-drawer: -12px 0 42px rgba(43, 36, 31, 0.14);
+  --shadow-toast: 0 12px 32px rgba(43, 36, 31, 0.18);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+
+  /* Scale & spacing */
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 3vw, 2.25rem);
+  --header-h: 74px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 180ms;
+  --t-base: 300ms;
+  --t-slow: 460ms;
+}
+
+:root[data-theme='evening'] {
+  /* Evening palette — warm espresso & cream sand (WCAG AA+ verified) */
+  --bg: #221C18;
+  --bg-deep: #1B1613;
+  --surface: #2D2621;
+  --surface-alt: #372E28;
+  --ink: #F3ECE3;
+  --muted: #C2B5A7;
+  --accent: #D19572;
+  --accent-hover: #DEA889;
+  --accent-soft: #403128;
+  --accent-ink: #221C18;
+  --border: #463B34;
+  --border-strong: #5E4F45;
+  --sage: #A3C2A5;
+  --sage-soft: #283629;
+  --danger: #EA958E;
+  --danger-soft: #442826;
+  --overlay: rgba(14, 10, 8, 0.58);
+  --header-bg: rgba(34, 28, 24, 0.88);
+  --glass-bg: rgba(45, 38, 33, 0.92);
+  --img-filter: saturate(0.82) contrast(0.98) sepia(0.1) brightness(0.9);
+  --img-scrim: linear-gradient(180deg, rgba(22, 16, 12, 0.08) 0%, rgba(16, 12, 9, 0.26) 100%);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.26);
+  --shadow-drawer: -12px 0 42px rgba(0, 0, 0, 0.42);
+  --shadow-toast: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
