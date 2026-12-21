@@ -38,7 +38,6 @@ export function createSeedOrders() {
       isDemoSeed: true,
       customerName: 'Алина Соколова',
       customerPhone: '+7 (999) 000-42-18',
-      comment: 'Крышку отдельно, пожалуйста',
       ownCup: false,
       ownCupDiscount: 0,
       promoCode: null,

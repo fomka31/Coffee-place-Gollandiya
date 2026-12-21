@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Leaf, Package, Sparkles } from 'lucide-react';
-import { CATEGORIES, MENU_ITEMS, PASSES, SEASONAL_ITEMS } from '../data/menu';
+import { CATEGORIES, MENU_ITEMS, SEASONAL_ITEMS } from '../data/menu';
 import MenuCard from './MenuCard';
 import GrainCard from './GrainCard';
-import PassCard from './PassCard';
 
 export default function MenuPage({
   cartByItemId,
@@ -212,32 +211,6 @@ export default function MenuPage({
           </section>
         ))
       )}
-
-      <section className="section-block" style={{ paddingBottom: 0 }}>
-        <div className="section-header">
-          <div>
-            <span className="eyebrow">Отдельно от меню</span>
-            <h2 className="display-title section-title">Абонементы и сертификат</h2>
-            <p className="section-sub">
-              Забирайте кофе с собой по фиксированной цене или подарите карту близким.
-            </p>
-          </div>
-        </div>
-        <div className="passes-grid">
-          {PASSES.map((pass) => {
-            const entries = cartByItemId[pass.id] || [];
-            const qtyInCart = entries.reduce((sum, e) => sum + e.qty, 0);
-            return (
-              <PassCard
-                key={pass.id}
-                pass={pass}
-                qtyInCart={qtyInCart}
-                onAdd={onAdd}
-              />
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }

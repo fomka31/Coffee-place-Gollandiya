@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ALL_PRODUCTS_BY_ID, MILK_OPTIONS_BY_ID } from './data/menu';
+import { MENU_BY_ID, MILK_OPTIONS_BY_ID } from './data/menu';
 import { createSeedOrders, DEFAULT_PROFILE } from './data/account';
 import {
   generateOrderId,
@@ -207,7 +207,7 @@ export default function App() {
 
   const handleToggleFavorite = useCallback(
     (itemId) => {
-      const product = ALL_PRODUCTS_BY_ID[itemId];
+      const product = MENU_BY_ID[itemId];
       if (!product) return;
       setFavorites((prev) => {
         const exists = prev.includes(itemId);
@@ -220,7 +220,7 @@ export default function App() {
 
   const handleAddToCart = useCallback(
     (itemId, overrides = {}) => {
-      const product = ALL_PRODUCTS_BY_ID[itemId];
+      const product = MENU_BY_ID[itemId];
       if (!product) return;
       const opts = getNormalizedOptions(product, overrides, profile.preferredMilk);
       const key = buildCartKey(product.id, opts.milkId, opts.sizeId, opts.tempId);
@@ -261,7 +261,7 @@ export default function App() {
     setCart((prev) => {
       const target = prev.find((entry) => entry.key === key);
       if (!target) return prev;
-      const product = ALL_PRODUCTS_BY_ID[target.itemId];
+      const product = MENU_BY_ID[target.itemId];
       if (!product) return prev;
 
       const mergedOpts = getNormalizedOptions(product, {
@@ -381,7 +381,7 @@ export default function App() {
       setCart((prev) => {
         const next = [...prev];
         for (const line of order.items) {
-          const product = ALL_PRODUCTS_BY_ID[line.id];
+          const product = MENU_BY_ID[line.id];
           if (!product) continue;
           const opts = getNormalizedOptions(
             product,

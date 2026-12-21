@@ -7,11 +7,10 @@ import {
   Plus,
   RotateCcw,
   ShoppingBag,
-  Ticket,
   Trash2
 } from 'lucide-react';
 import { getInitials, ORDER_STAGES, ORDER_STAGE_INDEX } from '../data/account';
-import { ALL_PRODUCTS_BY_ID, MILK_OPTIONS, MILK_OPTIONS_BY_ID } from '../data/menu';
+import { MENU_BY_ID, MILK_OPTIONS, MILK_OPTIONS_BY_ID } from '../data/menu';
 import {
   formatOrderDate,
   formatPhoneInput,
@@ -63,23 +62,8 @@ export default function AccountPage({
   });
 
   const favoriteItems = favorites
-    .map((id) => ALL_PRODUCTS_BY_ID[id])
+    .map((id) => MENU_BY_ID[id])
     .filter((item) => item && item.kind === 'menu');
-
-  const purchasedPasses = [];
-  for (const order of orders) {
-    for (const line of order.items) {
-      if (line.kind === 'pass') {
-        purchasedPasses.push({
-          key: `${order.id}-${line.id}`,
-          orderId: order.id,
-          name: line.name,
-          qty: line.qty,
-          date: order.createdAt
-        });
-      }
-    }
-  }
 
   const handleSave = (event) => {
     event.preventDefault();
@@ -280,23 +264,6 @@ export default function AccountPage({
               </div>
             )}
           </aside>
-
-          {purchasedPasses.length > 0 && (
-            <section className="account-section-card" aria-label="Абонементы и сертификаты">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Ticket size={16} color="var(--accent)" />
-                <h2 style={{ fontSize: '0.96rem', fontWeight: 700 }}>Мои абонементы (демо)</h2>
-              </div>
-              <ul className="order-items-list" style={{ paddingBlock: '0.4rem', border: 0 }}>
-                {purchasedPasses.map((p) => (
-                  <li key={p.key} className="order-item-line">
-                    <span>{p.name} × {p.qty}</span>
-                    <span className="muted-text">{p.orderId}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
 
         <section className="orders-panel" aria-label="Избранное и история заказов">
@@ -478,10 +445,6 @@ export default function AccountPage({
                         <span className="mini-tag">+{order.bonusEarned} ₽ бонусов</span>
                       )}
                     </div>
-                  )}
-
-                  {order.comment && (
-                    <p className="order-comment">Комментарий: «{order.comment}»</p>
                   )}
 
                   <div className="order-card-bottom">

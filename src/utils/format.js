@@ -1,4 +1,4 @@
-import { BRAND } from '../data/brand';
+import { BRAND } from '../data/brand.js';
 
 const rubFormatter = new Intl.NumberFormat('ru-RU', {
   style: 'currency',

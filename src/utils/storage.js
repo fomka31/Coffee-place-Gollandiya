@@ -1,6 +1,6 @@
-import { ALL_PRODUCTS_BY_ID, MILK_OPTIONS_BY_ID } from '../data/menu';
-import { createSeedOrders, DEFAULT_PROFILE } from '../data/account';
-import { buildCartKey, getNormalizedOptions } from './pricing';
+import { MENU_BY_ID, MILK_OPTIONS_BY_ID } from '../data/menu.js';
+import { createSeedOrders, DEFAULT_PROFILE } from '../data/account.js';
+import { buildCartKey, getNormalizedOptions } from './pricing.js';
 
 export const STORAGE_KEYS = {
   cart: 'gollandiya_cart_v2',
@@ -34,7 +34,7 @@ export function loadCart() {
   const clean = [];
   for (const entry of parsed) {
     if (!entry || typeof entry !== 'object') continue;
-    const product = ALL_PRODUCTS_BY_ID[entry.itemId];
+    const product = MENU_BY_ID[entry.itemId];
     if (!product) continue;
     const opts = getNormalizedOptions(product, entry);
     const qty = Math.min(20, Math.max(1, Math.floor(Number(entry.qty) || 0)));
@@ -92,7 +92,7 @@ export function loadProfile() {
 export function loadFavorites() {
   const parsed = safeReadJson(STORAGE_KEYS.favorites);
   if (!Array.isArray(parsed)) return [];
-  return [...new Set(parsed.filter((id) => typeof id === 'string' && Boolean(ALL_PRODUCTS_BY_ID[id])))];
+  return [...new Set(parsed.filter((id) => typeof id === 'string' && Boolean(MENU_BY_ID[id])))];
 }
 
 export function loadThemeMode() {

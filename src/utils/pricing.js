@@ -1,10 +1,9 @@
 import {
-  ALL_PRODUCTS_BY_ID,
   MENU_BY_ID,
   MILK_OPTIONS_BY_ID,
   OWN_CUP_DISCOUNT,
   PROMO_CODES
-} from '../data/menu';
+} from '../data/menu.js';
 
 export function buildCartKey(itemId, milkId, sizeId, tempId) {
   return `${itemId}::${milkId || 'none'}::${sizeId || 'none'}::${tempId || 'none'}`;
@@ -55,7 +54,7 @@ export function computeLineUnitPrice(product, opts = {}) {
 export function enrichCartLines(cart) {
   return cart
     .map((entry) => {
-      const product = ALL_PRODUCTS_BY_ID[entry.itemId];
+      const product = MENU_BY_ID[entry.itemId];
       if (!product) return null;
       const opts = getNormalizedOptions(product, entry);
       const milkOption = opts.milkId ? MILK_OPTIONS_BY_ID[opts.milkId] : null;
@@ -139,7 +138,7 @@ export function calculateCartTotals(
   );
   const bonusSpent = useBonuses ? maxBonusSpend : 0;
   const total = Math.max(0, afterPromo - bonusSpent);
-  const bonusEarned = Math.floor(total * 0.05);
+  const bonusEarned = bonusSpent > 0 ? 0 : Math.floor(total * 0.05);
 
   return {
     subtotal,

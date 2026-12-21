@@ -462,63 +462,8 @@ export const MENU_ITEMS = [
   }
 ];
 
-// Separate from the 15 menu positions so menu counts remain 5 + 5 + 5 = 15
-export const PASSES = [
-  {
-    id: 'pass-5',
-    kind: 'pass',
-    isDrink: false,
-    name: 'Абонемент на 5 кофе',
-    price: 1350,
-    badge: '270 ₽ / стакан',
-    description: 'Пять классических напитков с собой (капучино, флэт уайт или фильтр-кофе) без ограничения по дням.',
-    detail: 'Действует на базовый объём (демо-абонемент сохраняется в личном кабинете).',
-    hasMilkOption: false,
-    sizeOptions: null,
-    tempOptions: null,
-    cupsIncluded: 5
-  },
-  {
-    id: 'pass-10',
-    kind: 'pass',
-    isDrink: false,
-    name: 'Абонемент на 10 кофе',
-    price: 2550,
-    badge: '255 ₽ / стакан',
-    description: 'Утренний запас на десять визитов с экономией около 12% к базовой цене капучино.',
-    detail: 'Можно забирать разные напитки с собой по одному или несколько за раз.',
-    hasMilkOption: false,
-    sizeOptions: null,
-    tempOptions: null,
-    cupsIncluded: 10
-  },
-  {
-    id: 'gift-1500',
-    kind: 'pass',
-    isDrink: false,
-    name: 'Сертификат «На утро»',
-    price: 1500,
-    badge: 'Подарок',
-    description: 'Электронная карта на любые напитки и десерты из меню «Голландии» в формате takeaway.',
-    detail: 'В тестовом режиме появляется в разделе абонементов личного кабинета.',
-    hasMilkOption: false,
-    sizeOptions: null,
-    tempOptions: null,
-    cupsIncluded: 0
-  }
-];
-
 export const MENU_BY_ID = Object.fromEntries(
   MENU_ITEMS.map((item) => [item.id, item])
 );
-
-export const PASSES_BY_ID = Object.fromEntries(
-  PASSES.map((pass) => [pass.id, pass])
-);
-
-export const ALL_PRODUCTS_BY_ID = {
-  ...MENU_BY_ID,
-  ...PASSES_BY_ID
-};
 
 export const SEASONAL_ITEMS = MENU_ITEMS.filter((item) => item.seasonal);

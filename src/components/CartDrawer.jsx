@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Coffee, Gift, Minus, Plus, ShoppingBag, Ticket, Trash2, X } from 'lucide-react';
+import { Check, Coffee, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import {
   MILK_OPTIONS,
   OWN_CUP_DISCOUNT,
@@ -218,7 +218,7 @@ export default function CartDrawer({
               <ShoppingBag size={28} strokeWidth={1.5} color="var(--muted)" />
               <p style={{ fontWeight: 600 }}>Корзина пока пуста</p>
               <p className="muted-text" style={{ fontSize: '0.88rem' }}>
-                Добавьте напитки, десерты или абонемент из меню «Голландии».
+                Добавьте напитки или десерты из меню «Голландии».
               </p>
               <button
                 type="button"
@@ -236,17 +236,13 @@ export default function CartDrawer({
               {enrichedLines.map((line) => (
                 <div key={line.key} className="cart-item">
                   <div className="cart-item-img">
-                    {line.product.kind === 'pass' ? (
-                      line.product.cupsIncluded > 0 ? <Ticket size={24} /> : <Gift size={24} />
-                    ) : (
-                      <SmartImage
+                    <SmartImage
                         src={line.product.image}
                         alt={line.product.imageAlt}
                         fallbackLabel={line.product.name}
                         width={136}
                         height={136}
                       />
-                    )}
                   </div>
                   <div className="cart-item-info">
                     <div className="cart-item-top">
@@ -423,7 +419,7 @@ export default function CartDrawer({
                     <div>
                       <strong style={{ fontSize: '0.84rem' }}>Списать бонусы</strong>
                       <span className="perk-sub">
-                        Доступно {availableBonuses} ₽ (до 50% заказа: {totals.maxBonusSpend} ₽)
+                        Доступно {availableBonuses} ₽ (до 50%: {totals.maxBonusSpend} ₽; бонусы не начисляются)
                       </span>
                     </div>
                     <label className="toggle-switch" aria-label="Списать бонусы">

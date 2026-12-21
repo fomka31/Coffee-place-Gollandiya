@@ -1,9 +1,8 @@
 import { ArrowRight, Leaf, Sparkles } from 'lucide-react';
 import { BRAND } from '../data/brand';
-import { PASSES, SEASONAL_ITEMS } from '../data/menu';
+import { SEASONAL_ITEMS } from '../data/menu';
 import SmartImage from './SmartImage';
 import MenuCard from './MenuCard';
-import PassCard from './PassCard';
 
 export default function HomePage({
   cartByItemId,
@@ -131,32 +130,6 @@ export default function HomePage({
                 <p className="pillar-text">{pillar.text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">Абонементы и подарки</span>
-              <h2 className="display-title section-title">Кофе впрок или в подарок</h2>
-            </div>
-          </div>
-
-          <div className="passes-grid">
-            {PASSES.map((pass) => {
-              const entries = cartByItemId[pass.id] || [];
-              const qtyInCart = entries.reduce((sum, e) => sum + e.qty, 0);
-              return (
-                <PassCard
-                  key={pass.id}
-                  pass={pass}
-                  qtyInCart={qtyInCart}
-                  onAdd={onAdd}
-                />
-              );
-            })}
           </div>
         </div>
       </section>
